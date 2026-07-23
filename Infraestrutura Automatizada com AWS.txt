@@ -1,0 +1,41 @@
+Infraestrutura Automatizada com AWS CloudFormation
+
+O AWS CloudFormation permite gerenciar infraestrutura como código. Em vez de criar e configurar recursos manualmente pelo console, a infraestrutura é declarada em arquivos YAML ou JSON, automatizando o provisionamento e garantindo padronização no ambiente.
+
+Conceitos fundamentais:
+Template: Arquivo declarativo onde todos os recursos da infraestrutura são mapeados.
+Stack: Conjunto de recursos provisionados e gerenciados juntos a partir do template. Quando a stack é removida, todos os recursos associados são excluídos juntos.
+
+Estrutura do Template
+O arquivo do CloudFormation é dividido em blocos estratégicos:
+AWSTemplateFormatVersion: Versão do padrão do arquivo, sendo 2010-09-09 o valor utilizado.
+Description: Breve texto descrevendo o objetivo do template.
+Parameters: Parâmetros de entrada que tornam o código dinâmico, como escolha do tipo de instância ou ambiente.
+Resources: Seção obrigatória que define os recursos da AWS que serão criados.
+Outputs: Saídas geradas após a execução, como IPs públicos, URLs ou IDs de recursos.
+
+Fluxo de Execução Prático
+
+Desenvolvimento do arquivo template.yaml com a estrutura da infraestrutura.
+
+Validação da sintaxe do arquivo para evitar erros no provisionamento.
+
+Criação da stack no console do CloudFormation via upload do template.
+
+Monitoramento da criação dos recursos na aba Events até a conclusão.
+
+Anotações e Insights
+Change Sets: Permitem visualizar o impacto e quais alterações serão feitas antes de aplicar atualizações na infraestrutura.
+Rollback Automático: Caso ocorra alguma falha na criação de qualquer item, o CloudFormation desfaz as alterações automaticamente para não deixar recursos soltos.
+Versionamento: Manter os arquivos no GitHub garante rastreabilidade, histórico de mudanças e facilidade de compartilhamento com a equipe.
+
+Comandos Úteis na CLI
+
+Para validar a sintaxe do template:
+aws cloudformation validate-template --template-body file://template.yaml
+
+Para subir e criar a stack:
+aws cloudformation create-stack --stack-name MinhaInfraAutomatizada --template-body file://template.yaml
+
+Para remover a stack e todos os recursos criados:
+aws cloudformation delete-stack --stack-name MinhaInfraAutomatizada
